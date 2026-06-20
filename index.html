@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bé Vui Xếp Hình Ô Tô - Trò Chơi Trí Tuệ Cho Trẻ Em</title>
+    
+    <!-- Google Fonts: Fredoka cho chữ dễ thương, thích hợp cho trẻ em -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons cho các nút bấm trực quan -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Tùy chỉnh của trò chơi -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- Màn hình chào mừng (Bắt đầu chơi) để qua mặt chính sách chặn autoplay âm thanh của trình duyệt -->
+    <div id="welcome-modal" class="modal-overlay">
+        <div class="modal-content welcome-card">
+            <h1 class="bounce-text">🚗 Bé Vui Xếp Hình! 🌟</h1>
+            <p>Bé hãy xếp các mảnh ghép vào đúng vị trí để hoàn thành chiếc ô tô nhỏ nhé!</p>
+            <button id="start-btn" class="btn btn-primary btn-large">
+                <i class="fa-solid fa-play"></i> Bắt đầu chơi
+            </button>
+        </div>
+    </div>
+
+    <!-- Container chính của trò chơi -->
+    <main id="game-container" class="hidden">
+        <!-- Thanh điều khiển phía trên -->
+        <header class="game-header">
+            <div class="header-logo">
+                <span class="logo-emoji">🚕</span>
+                <h1>Xếp Hình Ô Tô</h1>
+            </div>
+            <div class="header-controls">
+                <button id="music-btn" class="btn btn-icon" title="Bật/Tắt nhạc nền">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <button id="reset-btn" class="btn btn-icon" title="Chơi lại từ đầu">
+                    <i class="fa-solid fa-rotate-right"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Khu vực chơi chính -->
+        <section class="game-layout">
+            <!-- Bảng ghép tranh (Drop Board) chứa ảnh nền đường phố -->
+            <div class="board-wrapper">
+                <div id="puzzle-board" class="puzzle-board">
+                    <!-- Silhouette (Hình xe mờ làm gợi ý vị trí ghép) -->
+                    <div id="car-silhouette" class="car-silhouette"></div>
+                    
+                    <!-- Lưới các ô đích kéo thả -->
+                    <div id="target-grid" class="target-grid">
+                        <!-- 6 ô đích sẽ được tạo tự động bằng JS hoặc định sẵn tại đây -->
+                        <div class="target-slot" data-index="0"></div>
+                        <div class="target-slot" data-index="1"></div>
+                        <div class="target-slot" data-index="2"></div>
+                        <div class="target-slot" data-index="3"></div>
+                        <div class="target-slot" data-index="4"></div>
+                        <div class="target-slot" data-index="5"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Khay chứa các mảnh ghép chưa xếp (Scrambled Pieces Dock) -->
+            <aside class="dock-wrapper">
+                <div class="dock-header">
+                    <h2>Mảnh ghép của bé 🧩</h2>
+                </div>
+                <div id="pieces-dock" class="pieces-dock">
+                    <!-- 6 mảnh ghép sẽ được render ngẫu nhiên bởi JS -->
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <!-- Màn hình chiến thắng (Ăn mừng khi xếp xong) -->
+    <div id="victory-overlay" class="modal-overlay hidden">
+        <!-- Pháo giấy confetti rơi sẽ được tạo bằng JS -->
+        
+        <div class="victory-content">
+            <!-- Chữ xe ô tô nhấp nháy cầu vồng -->
+            <h1 class="victory-title">🚗 XE Ô TÔ! 🚗</h1>
+            <p class="victory-subtitle">Bé giỏi quá! Bé đã hoàn thành chiếc xe rồi!</p>
+            
+            <!-- Hoạt ảnh vỗ tay động (Bàn tay lớn vỗ vỗ) -->
+            <div class="clapping-container">
+                <div class="clapping-hand hand-left">👏</div>
+                <div class="clapping-hand hand-right">👏</div>
+            </div>
+            
+            <button id="play-again-btn" class="btn btn-success btn-large">
+                <i class="fa-solid fa-rotate-right"></i> Chơi lại lần nữa!
+            </button>
+        </div>
+
+        <!-- Ô tô chạy thật sự trên đường phố (chạy ngang qua màn hình phía sau hoặc trước) -->
+        <div id="victory-car-animation" class="victory-car-animation">
+            <img src="assets/images/car.png" alt="Car Running" class="running-car">
+            <div class="car-smoke">💨</div>
+        </div>
+    </div>
+
+    <!-- Đối tượng âm thanh phục vụ trò chơi -->
+    <audio id="bg-audio" src="assets/audio/bg-music.mp3" preload="auto" loop></audio>
+    <audio id="victory-audio" src="assets/audio/victory-music.mp3" preload="auto"></audio>
+
+    <!-- Script logic trò chơi -->
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
